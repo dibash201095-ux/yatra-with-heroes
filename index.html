@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yatra With Heroes — Complete Website (Domestic + Foreign Tourists + Voice AI)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --sky-primary: #0284c7;
+      --sky-dark: #0369a1;
+      --sky-deep: #0c4a6e;
+      --sky-light: #e0f2fe;
+      --sky-soft: #f0f9ff;
+      --accent: #f59e0b;
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--sky-soft);
+      color: #0f172a;
+      margin: 0;
+    }
+    .portal-switcher {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: #082f49;
+      color: #ffffff;
+      border-bottom: 1px solid #0369a1;
+    }
+    .portal-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(125,211,252,0.45);
+      background: rgba(255,255,255,0.08);
+      color: #e0f2fe;
+      cursor: pointer;
+    }
+    .portal-btn.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #fde68a;
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0284c7 100%);
+    }
+    .hero-intl {
+      background: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0284c7 100%);
+    }
+    .tab-active {
+      background: #ffffff;
+      color: #0c4a6e;
+      border-bottom: 3px solid #f59e0b;
+      font-weight: 700;
+    }
+    .tab-inactive {
+      color: #e0f2fe;
+      background: rgba(255,255,255,0.12);
+    }
+    .tab-inactive:hover { background: rgba(255,255,255,0.22); }
+    .badge-force {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .badge-intl {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .badge-adv {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .badge-cancel {
+      font-size: 0.68rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    body.high-contrast {
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .hc-card,
+    body.high-contrast header,
+    body.high-contrast section.bg-white,
+    body.high-contrast .bg-white {
+      background: #111827 !important;
+      color: #f9fafb !important;
+      border-color: #38bdf8 !important;
+    }
+    body.high-contrast .text-gray-500,
+    body.high-contrast .text-gray-600,
+    body.high-contrast .text-gray-700,
+    body.high-contrast .text-sky-950,
+    body.high-contrast .text-sky-900 {
+      color: #e0f2fe !important;
+    }
+    body.high-contrast .hero-bg,
+    body.high-contrast .hero-intl {
+      background: #000000 !important;
+      border-bottom: 2px solid #38bdf8;
+    }
+    @media print {
+      .portal-switcher, header, footer, section, #chatbot-box, #floating-controls, .no-print { display: none !important; }
+      #ticket-modal { display: flex !important; position: static !important; background: none !important; padding: 0 !important; }
+      #ticket-print-area { box-shadow: none !important; border: 2px solid #0c4a6e !important; width: 100% !important; max-width: 100% !important; }
+    }
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 8px;
+      background: #0c4a6e;
+      color: #ffffff;
+      padding: 8px 14px;
+      z-index: 100;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .skip-link:focus { top: 8px; }
+  </style>
+</head>
+<body>
+  <!-- Single-file Portal Switcher (no extra files or extraction needed) -->
+  <div class="portal-switcher px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs font-bold tracking-wide text-sky-100">Yatra With Heroes — Single-File Compiled Website</span>
+      <div class="flex items-center gap-2">
+        <button id="btn-portal-domestic" class="portal-btn active" onclick="switchPortal('domestic')">Domestic Portal + Voice AI</button>
+        <button id="btn-portal-foreign" class="portal-btn" onclick="switchPortal('foreign')">Foreign Tourists Desk</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="portal-domestic">
+    
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Accessibility & Compliance Top Bar -->
+  <div class="bg-sky-100 border-b border-sky-200 text-sky-950 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span id="txt-disclaimer-bar"><strong>Independent Veteran-Led Initiative:</strong> Operated by retired personnel &amp; civilians. Not affiliated with MoD, Indian Armed Forces, CAPF, or State Police.</span>
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-semibold">
+        <!-- Font size controls -->
+        <div class="inline-flex items-center bg-white border border-sky-300 rounded-md overflow-hidden" role="group" aria-label="Text size controls">
+          <button onclick="setFontSize(14)" class="px-2 py-0.5 hover:bg-sky-50" title="Smaller text" aria-label="Decrease text size">A-</button>
+          <button onclick="setFontSize(16)" class="px-2 py-0.5 border-x border-sky-200 hover:bg-sky-50" title="Normal text" aria-label="Reset text size">A</button>
+          <button onclick="setFontSize(18)" class="px-2 py-0.5 hover:bg-sky-50" title="Larger text" aria-label="Increase text size">A+</button>
+        </div>
+        <button onclick="toggleContrast()" id="btn-contrast" class="bg-white border border-sky-300 px-2 py-0.5 rounded-md hover:bg-sky-50" aria-pressed="false">High Contrast</button>
+        <button onclick="toggleLanguage()" id="btn-lang" class="bg-sky-700 text-white px-2.5 py-0.5 rounded-md hover:bg-sky-800">हिंदी / EN</button>
+        <span class="hidden sm:inline text-sky-300">|</span>
+        <a href="#foreign" onclick="event.preventDefault();switchPortal('foreign')" class="bg-sky-700 text-white px-2.5 py-0.5 rounded-md hover:bg-sky-800">Foreign Tourists Desk</a>
+        <span class="hidden sm:inline text-sky-300">|</span>
+        <button onclick="openSosModal()" class="text-red-700 hover:underline font-bold">24/7 SOS: 1800-XXX-XXXX</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-sky-100">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#main-content" class="flex items-center gap-3 group">
+        <!-- Custom SVG Emblem: Travel under the protective hand of ex-defence personnel -->
+        <div class="w-12 h-12 rounded-xl bg-sky-100 border border-sky-300 flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft sky halo -->
+            <circle cx="32" cy="24" r="16" fill="#bae6fd" opacity="0.7"/>
+            <!-- Globe & travel meridian -->
+            <circle cx="32" cy="23" r="11" stroke="#0369a1" stroke-width="2" fill="#e0f2fe"/>
+            <ellipse cx="32" cy="23" rx="5.5" ry="11" stroke="#0284c7" stroke-width="1.4"/>
+            <line x1="21" y1="23" x2="43" y2="23" stroke="#0284c7" stroke-width="1.4"/>
+            <!-- Mountain peak inside globe -->
+            <path d="M24 29L30 20L34 25L37 21L41 29H24Z" fill="#0369a1"/>
+            <!-- Small plane soaring above globe -->
+            <path d="M32 6L34.5 11H40L35.5 13.5L36.8 17.5L32 14.8L27.2 17.5L28.5 13.5L24 11H29.5L32 6Z" fill="#f59e0b"/>
+            <!-- Protective cradling hand beneath -->
+            <path d="M10 43C10 41 12 39 14.5 39H23L27 42H39C41.2 42 43 43.8 43 46C43 46.8 42.7 47.5 42.2 48.1L49.5 43.2C51.2 42 53.5 42.4 54.6 44C55.6 45.5 55.2 47.5 53.7 48.6L38.5 58.2C36.8 59.3 34.8 59.8 32.8 59.6L16 57.5C12.6 57.1 10 54.2 10 50.8V43Z" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+            <!-- Subtle chevron on wrist cuff representing veteran pride -->
+            <path d="M14 50L18 47L22 50" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-sky-950 leading-tight tracking-tight">Yatra With Heroes</h1>
+          <p id="txt-tagline" class="text-[11px] text-sky-700 font-semibold">Travel with Our Nation’s Heroes — With Pride &amp; Safety</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-sky-900" aria-label="Main navigation">
+        <a href="#planner" class="hover:text-sky-600">Smart Planner</a>
+        <a href="#packages" class="hover:text-sky-600">Tour Packages</a>
+        <a href="#adventure" class="hover:text-amber-600">Adventure</a>
+        <a href="#transit" class="hover:text-sky-600">Train / Air / Bus</a>
+        <a href="#transactions" class="hover:text-sky-600">My Bookings</a>
+        <a href="#foreign" onclick="event.preventDefault();switchPortal('foreign')" class="text-sky-700 font-bold hover:underline">Foreign Tourists</a>
+        <a href="#partner" class="hover:text-sky-600">Partner</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openWishlistModal()" class="text-xs sm:text-sm font-semibold text-sky-800 border border-sky-300 bg-sky-50 px-2.5 py-1.5 rounded-lg hover:bg-sky-100" aria-label="View saved shortlist">
+          ♥ <span id="wishlist-count">0</span>
+        </button>
+        <a href="#partner" class="hidden sm:inline-block text-xs sm:text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 px-3 py-1.5 rounded-lg">Join as Veteran</a>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-sky-200 text-sky-900" aria-label="Toggle menu" aria-expanded="false" id="btn-mobile-menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-sky-50 border-t border-sky-200 px-4 py-3 space-y-2 text-sm font-semibold text-sky-900">
+      <a href="#planner" onclick="toggleMobileMenu()" class="block py-1">Smart Trip Planner</a>
+      <a href="#packages" onclick="toggleMobileMenu()" class="block py-1">Tour Packages</a>
+      <a href="#adventure" onclick="toggleMobileMenu()" class="block py-1">Adventure Group</a>
+      <a href="#transit" onclick="toggleMobileMenu()" class="block py-1">Train / Air / Bus Booking</a>
+      <a href="#homestays" onclick="toggleMobileMenu()" class="block py-1">Local Stays</a>
+      <a href="#transactions" onclick="toggleMobileMenu()" class="block py-1">Transactions &amp; My Bookings</a>
+      <a href="#partner" onclick="toggleMobileMenu()" class="block py-1 text-sky-700">Join as Veteran Partner</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-10 sm:py-14 px-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-7">
+          <span class="inline-block bg-white/15 border border-sky-300/40 text-sky-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+            90% Direct to Verified Veteran Partners • 10% Platform Ops • Free Cancellation Options
+          </span>
+          <h2 id="txt-hero-title" class="text-3xl sm:text-4xl font-extrabold leading-tight mb-3">
+            Travel with Our Nation’s Heroes — With Pride &amp; Safety
+          </h2>
+          <p id="txt-hero-sub" class="text-sky-100 text-sm sm:text-base">
+            Book verified pan-India tour packages, veteran-led adventure expeditions, Train / Flight / Bus tickets, and local homestays coordinated by retired Army, Navy, Air Force, CAPF, and State/UT Police heroes.
+          </p>
+        </div>
+
+        <!-- Quick Recent Searches -->
+        <div id="recent-searches-bar" class="hidden flex-wrap items-center gap-2 mb-4 text-xs">
+          <span class="text-sky-200 font-semibold">Recent Searches:</span>
+          <div id="recent-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Search Tabs -->
+        <div class="bg-white/10 backdrop-blur rounded-t-xl inline-flex flex-wrap overflow-hidden text-sm" role="tablist">
+          <button id="tab-pkg" role="tab" aria-selected="true" onclick="switchSearchTab('pkg')" class="tab-active px-4 sm:px-5 py-2.5 transition">Tour Packages</button>
+          <button id="tab-adv" role="tab" aria-selected="false" onclick="switchSearchTab('adv')" class="tab-inactive px-4 sm:px-5 py-2.5 transition">Adventure</button>
+          <button id="tab-transit" role="tab" aria-selected="false" onclick="switchSearchTab('transit')" class="tab-inactive px-4 sm:px-5 py-2.5 transition">Train / Air / Bus</button>
+          <button id="tab-stays" role="tab" aria-selected="false" onclick="switchSearchTab('stays')" class="tab-inactive px-4 sm:px-5 py-2.5 transition">Local Stays</button>
+        </div>
+
+        <!-- Search Panel -->
+        <div class="bg-white text-slate-800 rounded-b-xl rounded-tr-xl shadow-xl p-5">
+          <form id="search-form-pkg" onsubmit="filterPackages(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+            <div>
+              <label for="search-dest" class="block text-xs font-semibold text-gray-600 mb-1">Destination / State</label>
+              <input id="search-dest" type="text" placeholder="e.g., Jammu, Ladakh, Kerala" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+            </div>
+            <div>
+              <label for="search-force" class="block text-xs font-semibold text-gray-600 mb-1">Partner Force Network</label>
+              <select id="search-force" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                <option value="ALL">All Verified Forces</option>
+                <option value="Ex-Army">Ex-Army</option>
+                <option value="Ex-CRPF/BSF/ITBP/SSB">Ex-CRPF / BSF / ITBP / SSB</option>
+                <option value="Ex-Navy/Air Force">Ex-Navy / Air Force</option>
+                <option value="Ex-State/UT Police">Ex-State / UT Police</option>
+              </select>
+            </div>
+            <div>
+              <label for="search-budget" class="block text-xs font-semibold text-gray-600 mb-1">Max Budget (per person)</label>
+              <select id="search-budget" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                <option value="999999">Any Budget</option>
+                <option value="15000">Up to ₹15,000</option>
+                <option value="25000">Up to ₹25,000</option>
+                <option value="40000">Up to ₹40,000</option>
+              </select>
+            </div>
+            <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition">Search Packages</button>
+          </form>
+
+          <form id="search-form-adv" onsubmit="filterAdventures(event)" class="hidden grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+            <div>
+              <label for="adv-type" class="block text-xs font-semibold text-gray-600 mb-1">Activity Type</label>
+              <select id="adv-type" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm">
+                <option value="ALL">All Adventure Sports</option>
+                <option value="Trekking & Mountaineering">Trekking &amp; Mountaineering</option>
+                <option value="River Rafting & Kayaking">River Rafting &amp; Kayaking</option>
+                <option value="Paragliding & Aero">Paragliding &amp; Aero</option>
+                <option value="Scuba & Water Sports">Scuba &amp; Water Sports</option>
+                <option value="Jungle & Desert Safari">Jungle &amp; Desert Safari</option>
+              </select>
+            </div>
+            <div>
+              <label for="adv-diff" class="block text-xs font-semibold text-gray-600 mb-1">Difficulty</label>
+              <select id="adv-diff" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm">
+                <option value="ALL">Any Difficulty</option>
+                <option value="Beginner">Beginner Friendly</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Challenging">Challenging</option>
+              </select>
+            </div>
+            <div>
+              <label for="adv-budget" class="block text-xs font-semibold text-gray-600 mb-1">Max Budget</label>
+              <select id="adv-budget" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm">
+                <option value="999999">Any Budget</option>
+                <option value="5000">Up to ₹5,000</option>
+                <option value="12000">Up to ₹12,000</option>
+                <option value="25000">Up to ₹25,000</option>
+              </select>
+            </div>
+            <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition">Find Expeditions</button>
+          </form>
+
+          <div id="search-form-transit" class="hidden flex flex-wrap items-center justify-between gap-4 text-sm text-gray-700">
+            <p>Search live demo schedules for <strong>Trains (IRCTC Assisted)</strong>, <strong>Domestic Flights</strong>, and <strong>Volvo / State Buses</strong> with instant unified checkout and printable E-Tickets.</p>
+            <a href="#transit" class="bg-sky-700 hover:bg-sky-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm">Open Booking Engine</a>
+          </div>
+
+          <div id="search-form-stays" class="hidden flex flex-wrap items-center justify-between gap-4 text-sm text-gray-700">
+            <p>Browse veteran-hosted homestays, clean budget lodges, and verified local guides across 28 states &amp; 8 UTs.</p>
+            <a href="#homestays" class="bg-sky-700 hover:bg-sky-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm">View Verified Stays</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & How It Works Strip -->
+    <section class="bg-white border-b border-sky-100 py-8 px-4">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-sky-100 text-sky-700 font-black flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h3 class="font-bold text-sky-950">Pick Your Trip or Transit</h3>
+            <p class="text-xs text-gray-600 mt-0.5">Choose veteran-led packages, adventure expeditions, or Train/Flight/Bus schedules with upfront 90/10 split pricing.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-sky-100 text-sky-700 font-black flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h3 class="font-bold text-sky-950">Pay Safely via Nodal Escrow</h3>
+            <p class="text-xs text-gray-600 mt-0.5">UPI, Card, Net Banking, or Veteran Escrow Pay. GST invoice &amp; printable E-Ticket generated immediately.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full bg-sky-100 text-sky-700 font-black flex items-center justify-center shrink-0">3</div>
+          <div>
+            <h3 class="font-bold text-sky-950">Travel Protected 24/7</h3>
+            <p class="text-xs text-gray-600 mt-0.5">Dedicated ex-serviceman coordinator, WhatsApp assistance, one-click refund option, and round-the-clock SOS desk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Trip Planner -->
+    <section id="planner" class="max-w-7xl mx-auto px-4 pt-10 w-full">
+      <div class="bg-gradient-to-r from-sky-50 via-white to-sky-100 border border-sky-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Instant Recommendation</span>
+            <h3 class="text-xl font-extrabold text-sky-950">Smart Trip Planner</h3>
+          </div>
+          <span class="text-xs text-sky-800 bg-white border border-sky-200 px-3 py-1 rounded-full font-semibold">Zero Hidden Fees</span>
+        </div>
+        <form onsubmit="runSmartPlanner(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+          <div>
+            <label for="plan-style" class="block text-xs font-semibold text-gray-600 mb-1">Travel Style</label>
+            <select id="plan-style" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="family">Family &amp; Comfort</option>
+              <option value="pilgrimage">Pilgrimage &amp; Senior-Friendly</option>
+              <option value="adventure">Adventure &amp; Thrill</option>
+              <option value="nature">Nature &amp; Relaxation</option>
+            </select>
+          </div>
+          <div>
+            <label for="plan-budget" class="block text-xs font-semibold text-gray-600 mb-1">Budget / Person</label>
+            <select id="plan-budget" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="12000">Under ₹12,000</option>
+              <option value="22000">Under ₹22,000</option>
+              <option value="40000">Up to ₹40,000</option>
+            </select>
+          </div>
+          <div>
+            <label for="plan-days" class="block text-xs font-semibold text-gray-600 mb-1">Trip Duration</label>
+            <select id="plan-days" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="short">1–4 Days</option>
+              <option value="medium">5–6 Days</option>
+              <option value="long">7+ Days</option>
+            </select>
+          </div>
+          <div>
+            <label for="plan-people" class="block text-xs font-semibold text-gray-600 mb-1">Travelers</label>
+            <input id="plan-people" type="number" min="1" max="20" value="2" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+          <button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white font-bold py-2.5 px-4 rounded-lg text-sm">Suggest My Trip</button>
+        </form>
+        <div id="planner-result" class="hidden mt-4 bg-white border border-sky-300 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Tour Packages Section -->
+    <section id="packages" class="max-w-7xl mx-auto px-4 py-12 w-full">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <h3 class="text-2xl font-extrabold text-sky-950">Featured Veteran-Led Tour Packages</h3>
+          <p class="text-sm text-gray-600">Verified reviews, day-by-day itineraries, free cancellation badges &amp; transparent 90/10 split.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="pkg-sort" onchange="filterPackages()" aria-label="Sort packages" class="text-xs border border-sky-200 rounded-lg px-2.5 py-1.5 bg-white">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Rating: Highest First</option>
+          </select>
+          <button onclick="resetFilters()" class="text-xs font-semibold text-sky-700 hover:underline px-2">Reset</button>
+          <span id="pkg-count" class="text-xs font-semibold text-sky-800 bg-sky-100 px-3 py-1 rounded-full"></span>
+        </div>
+      </div>
+      <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Adventure Group Section -->
+    <section id="adventure" class="bg-sky-100/70 border-y border-sky-200 py-12 px-4 w-full">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-800">Certified Retired Instructors &amp; Safety Gear</span>
+            <h3 class="text-2xl font-extrabold text-sky-950 mt-0.5">Adventure Activity Group</h3>
+            <p class="text-sm text-gray-600">Trekking, rafting, paragliding, scuba diving &amp; safaris with rescue-ready supervision.</p>
+          </div>
+          <span id="adv-count" class="text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full"></span>
+        </div>
+        <div id="adventure-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Train / Air / Bus Booking Engine -->
+    <section id="transit" class="max-w-7xl mx-auto px-4 py-12 w-full">
+      <div class="bg-white border border-sky-200 rounded-2xl shadow-sm p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Unified Booking &amp; Payment</span>
+            <h3 class="text-2xl font-extrabold text-sky-950">Book Train, Flight &amp; Bus Tickets</h3>
+            <p class="text-sm text-gray-600">Demo schedules across popular Indian routes with instant checkout, PNR generation &amp; printable E-Ticket.</p>
+          </div>
+          <div class="inline-flex bg-sky-50 border border-sky-200 rounded-lg p-1 text-xs font-bold" role="tablist">
+            <button id="t-tab-train" onclick="switchTransitMode('train')" class="px-3 py-1.5 rounded-md bg-sky-700 text-white">Train (IRCTC)</button>
+            <button id="t-tab-flight" onclick="switchTransitMode('flight')" class="px-3 py-1.5 rounded-md text-sky-800">Flight</button>
+            <button id="t-tab-bus" onclick="switchTransitMode('bus')" class="px-3 py-1.5 rounded-md text-sky-800">Bus / Volvo</button>
+          </div>
+        </div>
+
+        <!-- Popular Route Quick Chips -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 text-xs">
+          <span class="font-semibold text-gray-500">Popular Routes:</span>
+          <button onclick="setQuickRoute('New Delhi','Jammu Tawi')" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 px-2.5 py-1 rounded-full">Delhi ↔ Jammu</button>
+          <button onclick="setQuickRoute('New Delhi','Srinagar')" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 px-2.5 py-1 rounded-full">Delhi ↔ Srinagar</button>
+          <button onclick="setQuickRoute('New Delhi','Leh')" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 px-2.5 py-1 rounded-full">Delhi ↔ Leh</button>
+          <button onclick="setQuickRoute('Mumbai','Kochi')" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 px-2.5 py-1 rounded-full">Mumbai ↔ Kochi</button>
+          <button onclick="setQuickRoute('Bengaluru','Goa')" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 px-2.5 py-1 rounded-full">Bengaluru ↔ Goa</button>
+        </div>
+
+        <form onsubmit="searchTransit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end mb-6">
+          <div>
+            <label for="tr-from" class="block text-xs font-semibold text-gray-600 mb-1">From</label>
+            <input id="tr-from" type="text" value="New Delhi" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label for="tr-to" class="block text-xs font-semibold text-gray-600 mb-1">To</label>
+            <input id="tr-to" type="text" value="Jammu Tawi" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label for="tr-date" class="block text-xs font-semibold text-gray-600 mb-1">Journey Date</label>
+            <input id="tr-date" type="date" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label for="tr-class" class="block text-xs font-semibold text-gray-600 mb-1">Class / Seat</label>
+            <select id="tr-class" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm">
+              <option>AC 3-Tier / Economy / Semi-Sleeper</option>
+              <option>AC 2-Tier / Flexi / Volvo Sleeper</option>
+              <option>Sleeper / Saver / Non-AC</option>
+            </select>
+          </div>
+          <button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white font-bold py-2.5 px-4 rounded-lg text-sm">Search Schedules</button>
+        </form>
+
+        <div id="transit-results" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Local Stays -->
+    <section id="homestays" class="bg-sky-50 border-t border-sky-200 py-12 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h3 class="text-2xl font-extrabold text-sky-950 mb-1">Verified Local Homestays &amp; Guides</h3>
+        <p class="text-sm text-gray-600 mb-6">Direct regional connections eliminating middlemen.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="hc-card bg-white rounded-xl shadow-sm border border-sky-200 p-5">
+            <span class="badge-force">Ex-Army • Jammu</span>
+            <h4 class="font-bold text-lg text-sky-950 mt-2">Tawi View Homestay</h4>
+            <p class="text-xs text-gray-600 mt-1">Clean family accommodation, airport/rail pickup, Vaishno Devi route guidance.</p>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-sky-100">
+              <p class="text-sky-800 font-black text-base">₹1,800 <span class="text-xs font-normal text-gray-500">/ night</span></p>
+              <button onclick="openStayCheckout('Tawi View Homestay','Ex-Army • Jammu',1800)" class="text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white px-3 py-1.5 rounded-lg">Book Stay</button>
+            </div>
+          </div>
+          <div class="hc-card bg-white rounded-xl shadow-sm border border-sky-200 p-5">
+            <span class="badge-force">Ex-ITBP • Leh</span>
+            <h4 class="font-bold text-lg text-sky-950 mt-2">High Altitude Guide Desk</h4>
+            <p class="text-xs text-gray-600 mt-1">Acclimatization briefings, permit assistance, and reliable SUV transfers.</p>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-sky-100">
+              <p class="text-sky-800 font-black text-base">₹2,500 <span class="text-xs font-normal text-gray-500">/ day</span></p>
+              <button onclick="openStayCheckout('High Altitude Guide Desk','Ex-ITBP • Leh',2500)" class="text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white px-3 py-1.5 rounded-lg">Book Guide</button>
+            </div>
+          </div>
+          <div class="hc-card bg-white rounded-xl shadow-sm border border-sky-200 p-5">
+            <span class="badge-force">Ex-Navy • Kochi</span>
+            <h4 class="font-bold text-lg text-sky-950 mt-2">Backwater Heritage Lodge</h4>
+            <p class="text-xs text-gray-600 mt-1">Verified local boat operators, coastal dining, and airport meet-and-greet.</p>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-sky-100">
+              <p class="text-sky-800 font-black text-base">₹2,200 <span class="text-xs font-normal text-gray-500">/ night</span></p>
+              <button onclick="openStayCheckout('Backwater Heritage Lodge','Ex-Navy • Kochi',2200)" class="text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white px-3 py-1.5 rounded-lg">Book Stay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transactions & My Bookings Dashboard -->
+    <section id="transactions" class="max-w-7xl mx-auto px-4 py-12 w-full">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+        <div>
+          <h3 class="text-2xl font-extrabold text-sky-950">Transactions &amp; My Bookings</h3>
+          <p class="text-sm text-gray-600">All confirmed bookings saved locally in your browser with instant E-Ticket download and one-click refund demo.</p>
+        </div>
+        <button onclick="clearTransactions()" class="text-xs text-red-700 hover:underline font-semibold">Clear Demo History</button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white border border-sky-200 rounded-xl p-4">
+          <p class="text-xs text-gray-500 font-semibold">Total Bookings</p>
+          <p id="kpi-count" class="text-2xl font-black text-sky-950 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-sky-200 rounded-xl p-4">
+          <p class="text-xs text-gray-500 font-semibold">Total Spent (incl. GST)</p>
+          <p id="kpi-total" class="text-2xl font-black text-sky-800 mt-1">₹0</p>
+        </div>
+        <div class="bg-white border border-sky-200 rounded-xl p-4">
+          <p class="text-xs text-gray-500 font-semibold">90% Partner Share</p>
+          <p id="kpi-partner" class="text-2xl font-black text-emerald-700 mt-1">₹0</p>
+        </div>
+        <div class="bg-white border border-sky-200 rounded-xl p-4">
+          <p class="text-xs text-gray-500 font-semibold">10% Platform Ops</p>
+          <p id="kpi-platform" class="text-2xl font-black text-amber-600 mt-1">₹0</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-sky-200 rounded-xl overflow-x-auto shadow-sm">
+        <table class="w-full text-left text-sm min-w-[680px]">
+          <thead class="bg-sky-50 border-b border-sky-200 text-xs text-sky-900 uppercase">
+            <tr>
+              <th class="px-4 py-3">PNR / Booking ID</th>
+              <th class="px-4 py-3">Item / Route</th>
+              <th class="px-4 py-3">Method</th>
+              <th class="px-4 py-3">Amount</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tx-table-body" class="divide-y divide-sky-100 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="bg-white border-t border-sky-100 py-10 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h3 class="text-xl font-extrabold text-sky-950 text-center mb-5">Frequently Asked Questions</h3>
+        <div class="space-y-2.5 text-sm">
+          <details class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+            <summary class="font-bold text-sky-950 cursor-pointer">How does the 90/10 split ledger work?</summary>
+            <p class="text-xs text-gray-700 mt-2">90% of the base booking amount goes directly to the verified retired veteran partner delivering your tour, stay, or expedition. 10% covers platform tech, verification, and 24/7 SOS operations.</p>
+          </details>
+          <details class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+            <summary class="font-bold text-sky-950 cursor-pointer">Are refunds really instant and transparent?</summary>
+            <p class="text-xs text-gray-700 mt-2">Yes—eligible packages display a “Free Cancellation” badge upfront. In this prototype, you can click “Refund” on any confirmed booking inside <strong>My Bookings</strong> to test the status update instantly.</p>
+          </details>
+          <details class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+            <summary class="font-bold text-sky-950 cursor-pointer">Are Train, Flight, and Bus bookings live?</summary>
+            <p class="text-xs text-gray-700 mt-2">This downloadable version simulates end-to-end search, payment, PNR generation, and printable E-Tickets locally. Production deployment connects to licensed IRCTC principal agents, airline GDS APIs, and state/private bus aggregators.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Veteran Partner Onboarding -->
+    <section id="partner" class="bg-sky-50 border-t border-sky-200 py-12 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Private Verification Queue</span>
+          <h3 class="text-2xl font-extrabold text-sky-950 mt-1">Register as a Retired Veteran Partner</h3>
+          <p class="text-sm text-gray-600 mt-1">Restricted to retired personnel (Ex-Army, Navy, Air Force, CRPF, BSF, ITBP, SSB, UT/State Police) and certified retired adventure instructors.</p>
+        </div>
+        <form onsubmit="submitPartnerForm(event)" class="bg-white border border-sky-200 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 shadow-sm">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Full Name (Retired)</label>
+            <input required type="text" placeholder="e.g., Subedar (Retd) Rajesh Kumar" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Former Force</label>
+            <select required class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm bg-white">
+              <option>Indian Army (Retired)</option>
+              <option>Indian Navy (Retired)</option>
+              <option>Indian Air Force (Retired)</option>
+              <option>CRPF / BSF / ITBP / SSB (Retired)</option>
+              <option>State / UT Police (Retired)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Operating State / UT</label>
+            <input required type="text" placeholder="e.g., Jammu &amp; Kashmir" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Partner Category</label>
+            <select required class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm bg-white">
+              <option>Tour Package Coordinator</option>
+              <option>Adventure Activity Group (Certified Instructor)</option>
+              <option>Local Homestay / Guide / Fleet</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 flex items-start gap-2 text-xs text-gray-600">
+            <input required type="checkbox" id="chk-service" class="mt-0.5" />
+            <label for="chk-service">I confirm that I am a <strong>retired</strong> veteran/civilian operator and agree to receive payouts via the company’s nodal bank account under the 90/10 split ledger (net of GST/TDS).</label>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-2.5 rounded-lg text-sm transition">Submit for Private Verification</button>
+          </div>
+        </form>
+        <div id="partner-msg" class="hidden mt-4 p-3 rounded-lg bg-sky-100 border border-sky-300 text-sky-900 text-sm font-medium text-center"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-sky-950 text-sky-100 text-xs py-8 px-4 mt-auto">
+    <div class="max-w-7xl mx-auto space-y-3">
+      <div class="flex flex-wrap justify-between gap-4 border-b border-sky-800 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-sky-900 border border-sky-600 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="23" r="10" stroke="#7dd3fc" stroke-width="2" fill="#0369a1"/>
+              <path d="M25 28L30 21L34 25L37 22L40 28H25Z" fill="#e0f2fe"/>
+              <path d="M32 7L34.2 11.5H39L35 13.8L36.2 17.5L32 15L27.8 17.5L29 13.8L25 11.5H29.8L32 7Z" fill="#fbbf24"/>
+              <path d="M12 43C12 41 14 39 16 39H24L27.5 42H38.5C40.5 42 42 43.5 42 45.5C42 46.2 41.7 47 41.2 47.6L48 43.2C49.5 42.2 51.5 42.6 52.5 44C53.4 45.3 53 47.1 51.7 48.1L38 56.8C36.4 57.8 34.5 58.2 32.7 58L17.5 56.2C14.4 55.8 12 53.2 12 50V43Z" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-bold text-white text-sm">Yatra With Heroes</p>
+            <p class="text-sky-300">Travel with Our Nation’s Heroes — With Pride &amp; Safety</p>
+          </div>
+        </div>
+        <div class="space-y-1 text-right">
+          <p>Nodal Escrow Payouts • GST-Ready Billing</p>
+          <p>Emergency &amp; Grievance Desk: grievance@yatrawithheroes.example</p>
+        </div>
+      </div>
+      <p class="text-sky-300/90 leading-relaxed">
+        <strong>Disclaimer:</strong> Yatra With Heroes is a private, independent commercial initiative operated solely by retired veterans and civilian directors. It is <strong>not affiliated with, endorsed by, sponsored by, or operated by</strong> the Government of India, Ministry of Defence, Indian Armed Forces, CAPF (CRPF, BSF, ITBP, SSB), or any State/UT Police Department. No official government emblems, ranks, or crests are used or implied.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Controls -->
+  <div id="floating-controls" class="fixed bottom-5 right-5 flex flex-col gap-2 z-40">
+    <button onclick="openSosModal()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-full shadow-lg" aria-label="Open 24/7 SOS Desk">SOS Help</button>
+    <button onclick="openChatbot()" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-full shadow-lg" aria-label="Open Quick Help Chat">💬 Chat</button>
+  </div>
+
+  <!-- Day-by-Day Itinerary Modal -->
+  <div id="itinerary-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <span class="badge-cancel">Free Cancellation up to 48 hrs</span>
+          <h4 id="itin-title" class="text-lg font-extrabold text-sky-950 mt-1"></h4>
+          <p id="itin-meta" class="text-xs text-gray-500"></p>
+        </div>
+        <button onclick="closeModal('itinerary-modal')" class="text-gray-400 hover:text-gray-700 font-bold text-2xl leading-none">&times;</button>
+      </div>
+      <div id="itin-body" class="space-y-3 text-sm mt-4"></div>
+      <div class="mt-5 pt-4 border-t border-sky-100 flex flex-wrap gap-2">
+        <button id="itin-book-btn" class="flex-1 bg-sky-700 hover:bg-sky-800 text-white font-bold py-2.5 rounded-lg text-sm">Book &amp; Pay Now</button>
+        <a id="itin-wa-btn" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-lg text-sm text-center">WhatsApp Enquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Payment & Checkout Modal -->
+  <div id="payment-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <h4 id="pay-title" class="text-lg font-extrabold text-sky-950">Secure Checkout</h4>
+          <p id="pay-sub" class="text-xs text-gray-500"></p>
+        </div>
+        <button onclick="closeModal('payment-modal')" class="text-gray-400 hover:text-gray-700 font-bold text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-xs">
+        <div>
+          <label class="font-semibold text-gray-600 block mb-1">Lead Traveler Name</label>
+          <input id="pay-name" type="text" placeholder="Full Name" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="font-semibold text-gray-600 block mb-1">Travelers / Seats</label>
+          <input id="pay-qty" type="number" min="1" max="20" value="1" oninput="updateCheckoutTotals()" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <!-- 90/10 Split Ledger Summary -->
+      <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs sm:text-sm space-y-1.5 mb-4">
+        <div class="flex justify-between"><span>Base Fare / Package</span><strong id="pay-base">₹0</strong></div>
+        <div class="flex justify-between text-emerald-700"><span>↳ Partner Payout (90%)</span><strong id="pay-partner">₹0</strong></div>
+        <div class="flex justify-between text-amber-700"><span>↳ Platform Ops (10%)</span><strong id="pay-platform">₹0</strong></div>
+        <div class="flex justify-between text-gray-600"><span>GST (5%) &amp; Escrow Fee</span><strong id="pay-gst">₹0</strong></div>
+        <div class="flex justify-between border-t border-sky-200 pt-2 text-base font-black text-sky-950">
+          <span>Total Payable</span><span id="pay-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- Payment Method Selector -->
+      <p class="text-xs font-bold text-sky-900 mb-2">Choose Payment Method (Demo Gateway):</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-xs font-semibold">
+        <button type="button" onclick="selectPayMethod('UPI')" id="pm-UPI" class="border-2 border-sky-600 bg-sky-50 text-sky-900 rounded-lg py-2">UPI / QR</button>
+        <button type="button" onclick="selectPayMethod('Card')" id="pm-Card" class="border border-sky-200 rounded-lg py-2">Card</button>
+        <button type="button" onclick="selectPayMethod('NetBanking')" id="pm-NetBanking" class="border border-sky-200 rounded-lg py-2">Net Banking</button>
+        <button type="button" onclick="selectPayMethod('Escrow')" id="pm-Escrow" class="border border-sky-200 rounded-lg py-2">Escrow Pay</button>
+      </div>
+
+      <div id="pm-fields-UPI" class="mb-4 text-xs">
+        <input id="upi-id" type="text" value="traveler@upi" placeholder="Enter UPI ID (e.g., name@okaxis)" class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div id="pm-fields-Card" class="hidden mb-4 grid grid-cols-2 gap-2 text-xs">
+        <input type="text" maxlength="19" placeholder="4111 •••• •••• 1111" class="col-span-2 border border-sky-200 rounded-lg px-3 py-2 text-sm" />
+        <input type="text" maxlength="5" placeholder="MM/YY" class="border border-sky-200 rounded-lg px-3 py-2 text-sm" />
+        <input type="text" maxlength="3" placeholder="CVV" class="border border-sky-200 rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div id="pm-fields-NetBanking" class="hidden mb-4 text-xs">
+        <select class="w-full border border-sky-200 rounded-lg px-3 py-2 text-sm bg-white">
+          <option>State Bank of India (SBI)</option>
+          <option>HDFC Bank</option>
+          <option>ICICI Bank</option>
+          <option>Punjab National Bank</option>
+        </select>
+      </div>
+      <div id="pm-fields-Escrow" class="hidden mb-4 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900">
+        Funds are held securely in the Nodal Escrow ledger and released to the verified veteran partner upon trip check-in.
+      </div>
+
+      <button onclick="processPayment()" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-3 rounded-lg text-sm shadow">
+        Pay Securely &amp; Generate E-Ticket
+      </button>
+    </div>
+  </div>
+
+  <!-- Printable E-Ticket / Receipt Modal -->
+  <div id="ticket-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="ticket-print-area" class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-t-4 border-sky-700">
+      <div class="flex justify-between items-start border-b border-sky-100 pb-3 mb-4">
+        <div>
+          <p class="text-xs font-bold uppercase text-sky-700">Yatra With Heroes • Official Demo E-Ticket</p>
+          <h4 id="tkt-title" class="text-lg font-extrabold text-sky-950"></h4>
+        </div>
+        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">CONFIRMED</span>
+      </div>
+      <div id="tkt-details" class="grid grid-cols-2 gap-3 text-xs mb-5"></div>
+      <div class="flex flex-wrap gap-2 no-print">
+        <button onclick="window.print()" class="flex-1 bg-sky-700 hover:bg-sky-800 text-white font-bold py-2.5 rounded-lg text-sm">Print / Save PDF</button>
+        <button onclick="closeModal('ticket-modal')" class="px-5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-2.5 rounded-lg text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlist-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-3">
+        <h4 class="text-lg font-extrabold text-sky-950">Saved Shortlist</h4>
+        <button onclick="closeModal('wishlist-modal')" class="text-gray-400 hover:text-gray-700 font-bold text-2xl leading-none">&times;</button>
+      </div>
+      <div id="wishlist-body" class="space-y-2 text-sm max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- SOS Modal -->
+  <div id="sos-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <h4 class="text-lg font-extrabold text-red-700 mb-2">24/7 Safety &amp; SOS Desk</h4>
+      <p class="text-sm text-gray-600 mb-4">For live traveler emergencies, rescue coordination, or urgent partner escalations:</p>
+      <p class="text-2xl font-black text-sky-950 mb-4">1800-XXX-XXXX</p>
+      <button onclick="closeModal('sos-modal')" class="bg-sky-900 text-white px-5 py-2 rounded-lg text-sm font-semibold">Close</button>
+    </div>
+  </div>
+
+  <!-- Universal Multilingual & Tone-Aware (Word + Voice) Chatbot -->
+  <div id="chatbot-box" class="hidden fixed bottom-20 right-5 w-96 max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-sky-200 z-50 overflow-hidden" role="dialog" aria-label="Multilingual FAQ & Query Assistant">
+    <div class="bg-sky-800 text-white px-4 py-3 flex justify-between items-center text-sm font-bold">
+      <div>
+        <span>Yatra AI Desk (Word + Voice)</span>
+        <span id="chat-tone-badge" class="ml-2 text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-semibold">Tone: Warm</span>
+      </div>
+      <button onclick="closeModal('chatbot-box')" class="text-sky-200 hover:text-white text-xl leading-none">&times;</button>
+    </div>
+    <div class="bg-sky-50 border-b border-sky-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-1.5">
+        <label for="chat-lang" class="font-semibold text-sky-900">Lang:</label>
+        <select id="chat-lang" class="border border-sky-300 rounded px-1.5 py-0.5 bg-white font-semibold">
+          <option value="auto">Auto-Detect</option>
+          <option value="en-IN">English</option>
+          <option value="hi-IN">हिन्दी (Hindi)</option>
+          <option value="ta-IN">தமிழ் (Tamil)</option>
+          <option value="bn-IN">বাংলা (Bengali)</option>
+          <option value="fr-FR">Français</option>
+          <option value="de-DE">Deutsch</option>
+          <option value="es-ES">Español</option>
+          <option value="ja-JP">日本語</option>
+          <option value="ar-SA">العربية</option>
+        </select>
+      </div>
+      <label class="inline-flex items-center gap-1 font-semibold text-sky-900 cursor-pointer">
+        <input id="chat-voice-out" type="checkbox" checked class="rounded" /> Voice Reply
+      </label>
+    </div>
+    <div id="chat-log" class="p-3 h-56 overflow-y-auto text-xs space-y-2.5 bg-sky-50">
+      <div class="bg-white p-2.5 rounded-lg border border-sky-200">
+        Namaste! Ask in <strong>any language</strong> by typing or speaking. I match your tone (calm, urgent, formal, or friendly) and reply in text and/or voice.
+      </div>
+    </div>
+    <form onsubmit="sendChat(event)" class="p-2 border-t border-sky-100 flex items-center gap-1.5 bg-white">
+      <button type="button" id="btn-mic" onclick="toggleVoiceInput()" title="Speak your question" class="bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold px-2.5 py-2 rounded-lg">🎙️</button>
+      <input id="chat-input" type="text" placeholder="Ask FAQ or query in any language..." class="flex-1 text-xs border border-sky-200 rounded-lg px-2.5 py-2 outline-none" />
+      <button class="bg-sky-700 hover:bg-sky-800 text-white text-xs px-3 py-2 rounded-lg font-semibold">Send</button>
+    </form>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 bg-sky-950 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-xl z-50"></div>
+
+  <script>
+    const PACKAGES = [
+      { id: 1, title: "Vaishno Devi & Jammu Heritage", dest: "Jammu & Kashmir", days: "4D / 3N", price: 11500, rating: 4.9, reviews: 312, force: "Ex-Army", partner: "Tawi Veteran Tours", style: "pilgrimage", itin: ["Day 1: Arrival at Jammu Tawi, pickup by Ex-Army coordinator, check-in at verified lodge.", "Day 2: Transfer to Katra, assisted Vaishno Devi darshan & senior-friendly briefing.", "Day 3: Return to Jammu, Raghunath Temple & Bahu Fort heritage walk.", "Day 4: Departure drop at airport/railway station."] },
+      { id: 2, title: "Leh-Ladakh High Altitude Loop", dest: "Ladakh", days: "6D / 5N", price: 24500, rating: 4.8, reviews: 184, force: "Ex-CRPF/BSF/ITBP/SSB", partner: "Himalayan Sentinels Desk", style: "adventure", itin: ["Day 1: Leh arrival & complete acclimatization rest.", "Day 2: Shanti Stupa, Leh Palace & Magnetic Hill.", "Day 3: Khardung La pass to Nubra Valley.", "Day 4: Pangong Lake scenic drive via Shyok.", "Day 5: Return to Leh with oxygen-equipped SUV.", "Day 6: Departure transfer."] },
+      { id: 3, title: "Char Dham Safe Pilgrimage", dest: "Uttarakhand", days: "9D / 8N", price: 32000, rating: 4.9, reviews: 240, force: "Ex-CRPF/BSF/ITBP/SSB", partner: "Garhwal Retired Group", style: "pilgrimage", itin: ["Day 1-2: Haridwar to Barkot & Yamunotri darshan.", "Day 3-4: Uttarkashi & Gangotri valley.", "Day 5-7: Guptkashi, Kedarnath & Badrinath with medical kit support.", "Day 8-9: Rudraprayag return & Haridwar drop."] },
+      { id: 4, title: "Kerala Backwaters & Kochi", dest: "Kerala", days: "5D / 4N", price: 18900, rating: 4.8, reviews: 215, force: "Ex-Navy/Air Force", partner: "Coastal Veterans Collective", style: "nature", itin: ["Day 1: Kochi arrival & Fort Kochi sunset walk.", "Day 2: Munnar tea gardens.", "Day 3: Thekkady spice plantation.", "Day 4: Alleppey houseboat cruise.", "Day 5: Departure transfer."] },
+      { id: 5, title: "Rajasthan Forts & Desert Camp", dest: "Rajasthan", days: "6D / 5N", price: 19500, rating: 4.7, reviews: 168, force: "Ex-Army", partner: "Thar Horizon Operators", style: "family", itin: ["Day 1-2: Jaipur Amber Fort & City Palace.", "Day 3: Jodhpur Mehrangarh Fort.", "Day 4-5: Jaisalmer Sam Sand Dunes camp.", "Day 6: Departure drop."] },
+      { id: 6, title: "Northeast Shillong & Kaziranga", dest: "Assam / Meghalaya", days: "5D / 4N", price: 21000, rating: 4.9, reviews: 129, force: "Ex-State/UT Police", partner: "Seven Sisters Safe Transit", style: "nature", itin: ["Day 1: Guwahati to Shillong via Umiam Lake.", "Day 2: Cherrapunji waterfalls & living root bridge.", "Day 3: Dawki crystal river.", "Day 4: Kaziranga Jeep Safari.", "Day 5: Guwahati departure."] }
+    ];
+
+    const ADVENTURES = [
+      { id: 101, title: "Kedarkantha & Gulmarg Winter Trek", type: "Trekking & Mountaineering", dest: "Uttarakhand / J&K", diff: "Moderate", duration: "5D / 4N", price: 9500, rating: 4.9, reviews: 142, force: "Ex-ITBP / Ex-Army", partner: "High Altitude Veterans Guild" },
+      { id: 102, title: "Rishikesh Ganga White-Water Rafting", type: "River Rafting & Kayaking", dest: "Uttarakhand", diff: "Beginner", duration: "1 Day (16 km)", price: 2400, rating: 4.8, reviews: 390, force: "Ex-CRPF / Ex-Navy", partner: "Rapids Rescue Collective" },
+      { id: 103, title: "Bir Billing Tandem Paragliding", type: "Paragliding & Aero", dest: "Himachal Pradesh", diff: "Beginner", duration: "1 Day", price: 3800, rating: 4.9, reviews: 275, force: "Ex-Air Force", partner: "Skyline Veterans Aero" },
+      { id: 104, title: "Andaman Reef Scuba Diving", type: "Scuba & Water Sports", dest: "Andaman & Nicobar", diff: "Beginner", duration: "1 Day", price: 5500, rating: 4.9, reviews: 198, force: "Ex-Navy (MARCOS/Divers)", partner: "Deep Blue Veterans" },
+      { id: 105, title: "Stok Kangri / Zanskar Ridge Expedition", type: "Trekking & Mountaineering", dest: "Ladakh", diff: "Challenging", duration: "7D / 6N", price: 22500, rating: 4.8, reviews: 76, force: "Ex-Army (HAWS)", partner: "Ladakh Alpine Team" },
+      { id: 106, title: "Thar Night Dune & Corbett Jungle Safari", type: "Jungle & Desert Safari", dest: "Rajasthan / Uttarakhand", diff: "Beginner", duration: "3D / 2N", price: 8900, rating: 4.7, reviews: 112, force: "Ex-BSF / Ex-State Police", partner: "Trail Watch Operators" }
+    ];
+
+    const TRANSIT_SCHEDULES = {
+      train: [
+        { code: "12445", name: "Uttar Sampark Kranti", dep: "20:50", arr: "05:35", dur: "8h 45m", price: 1450, tag: "IRCTC Assisted • Ex-Army Pickup" },
+        { code: "22439", name: "Vande Bharat Express", dep: "06:00", arr: "14:00", dur: "8h 00m", price: 1850, tag: "Fastest Rail • Verified Coach" },
+        { code: "12919", name: "Malwa SF Express", dep: "04:15", arr: "14:20", dur: "10h 05m", price: 980, tag: "Economy • Senior Assistance" }
+      ],
+      flight: [
+        { code: "6E-2104", name: "IndiGo Non-Stop", dep: "07:15", arr: "08:45", dur: "1h 30m", price: 4850, tag: "GST Ready • Free Date Change Option" },
+        { code: "AI-821", name: "Air India Direct", dep: "11:30", arr: "13:05", dur: "1h 35m", price: 5400, tag: "15kg Baggage • Hero Priority Desk" },
+        { code: "QP-1308", name: "Akasa Air Saver", dep: "16:40", arr: "18:10", dur: "1h 30m", price: 4490, tag: "Lowest Fare • Instant E-Ticket" }
+      ],
+      bus: [
+        { code: "HRTC-V9", name: "Volvo Multi-Axle AC Sleeper", dep: "19:00", arr: "07:30", dur: "12h 30m", price: 1650, tag: "GPS Tracked • Safe Night Route" },
+        { code: "YWH-B4", name: "Veteran Fleet AC Semi-Sleeper", dep: "21:15", arr: "08:45", dur: "11h 30m", price: 1290, tag: "Retired Driver Verified" }
+      ]
+    };
+
+    let currentTransitMode = "train";
+    let currentPayMethod = "UPI";
+    let checkoutItem = null;
+    let isHindi = false;
+    let wishlist = JSON.parse(localStorage.getItem("ywh_wishlist") || "[]");
+    let transactions = JSON.parse(localStorage.getItem("ywh_tx") || "[]");
+    let recentSearches = JSON.parse(localStorage.getItem("ywh_recent") || "[]");
+
+    // Set default date
+    const dateEl = document.getElementById("tr-date");
+    if (dateEl) dateEl.value = new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function setFontSize(px) {
+      document.documentElement.style.fontSize = px + "px";
+      showToast(`Text size set to ${px}px`);
+    }
+
+    function toggleContrast() {
+      const on = document.body.classList.toggle("high-contrast");
+      document.getElementById("btn-contrast").setAttribute("aria-pressed", on);
+      showToast(on ? "High contrast enabled" : "Standard light blue theme restored");
+    }
+
+    function toggleLanguage() {
+      isHindi = !isHindi;
+      document.getElementById("txt-hero-title").textContent = isHindi
+        ? "हमारे देश के नायकों के साथ यात्रा — गर्व और सुरक्षा के साथ"
+        : "Travel with Our Nation’s Heroes — With Pride & Safety";
+      document.getElementById("txt-tagline").textContent = isHindi
+        ? "गर्व और सुरक्षा के साथ भारत यात्रा"
+        : "Travel with Our Nation’s Heroes — With Pride & Safety";
+      showToast(isHindi ? "भाषा: हिंदी (मुख्य शीर्षक)" : "Language: English");
+    }
+
+    function toggleMobileMenu() {
+      const m = document.getElementById("mobile-menu");
+      const open = m.classList.toggle("hidden") === false;
+      document.getElementById("btn-mobile-menu").setAttribute("aria-expanded", open);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+    function openSosModal() { document.getElementById("sos-modal").classList.remove("hidden"); }
+    function openChatbot() { document.getElementById("chatbot-box").classList.remove("hidden"); }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        ["itinerary-modal","payment-modal","ticket-modal","wishlist-modal","sos-modal","chatbot-box"].forEach(closeModal);
+      }
+    });
+
+    function saveRecentSearch(label) {
+      if (!label) return;
+      recentSearches = [label, ...recentSearches.filter(x => x !== label)].slice(0, 4);
+      localStorage.setItem("ywh_recent", JSON.stringify(recentSearches));
+      renderRecentSearches();
+    }
+
+    function renderRecentSearches() {
+      const bar = document.getElementById("recent-searches-bar");
+      const chips = document.getElementById("recent-chips");
+      if (!recentSearches.length) { bar.classList.add("hidden"); return; }
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+      chips.innerHTML = recentSearches.map(s => `<button onclick="applyRecent('${s.replace(/'/g,"")}')" class="bg-white/20 hover:bg-white/30 text-white px-2.5 py-0.5 rounded-full">${s}</button>`).join("");
+    }
+
+    function applyRecent(s) {
+      document.getElementById("search-dest").value = s;
+      filterPackages();
+    }
+
+    function toggleWishlist(id, title, price) {
+      const idx = wishlist.findIndex(w => w.id === id);
+      if (idx >= 0) { wishlist.splice(idx, 1); showToast("Removed from shortlist"); }
+      else { wishlist.push({ id, title, price }); showToast("Saved to shortlist ♥"); }
+      localStorage.setItem("ywh_wishlist", JSON.stringify(wishlist));
+      document.getElementById("wishlist-count").textContent = wishlist.length;
+      renderPackages(PACKAGES);
+      renderAdventures(ADVENTURES);
+    }
+
+    function openWishlistModal() {
+      const body = document.getElementById("wishlist-body");
+      if (!wishlist.length) body.innerHTML = `<p class="text-gray-500 text-center py-6">No saved items yet. Tap the ♥ icon on any package or adventure.</p>`;
+      else body.innerHTML = wishlist.map(w => `
+        <div class="flex items-center justify-between border border-sky-200 rounded-lg p-3">
+          <div><p class="font-bold text-sky-950 text-xs">${w.title}</p><p class="text-xs text-sky-700 font-semibold">₹${w.price.toLocaleString("en-IN")}</p></div>
+          <button onclick="toggleWishlist(${w.id},'${w.title}',${w.price});openWishlistModal();" class="text-red-600 text-xs font-bold">Remove</button>
+        </div>`).join("");
+      document.getElementById("wishlist-modal").classList.remove("hidden");
+    }
+
+    function renderPackages(list) {
+      const grid = document.getElementById("packages-grid");
+      document.getElementById("pkg-count").textContent = `${list.length} package(s)`;
+      if (!list.length) {
+        grid.innerHTML = `<p class="col-span-full text-sm text-gray-500 py-8 text-center">No packages match your filters. Try Reset.</p>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const saved = wishlist.some(w => w.id === p.id);
+        return `
+        <div class="hc-card bg-white rounded-xl shadow-sm border border-sky-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="badge-force">${p.force}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-gray-500">${p.days}</span>
+                <button onclick="toggleWishlist(${p.id},'${p.title}',${p.price})" class="text-base leading-none ${saved ? 'text-red-500' : 'text-gray-300 hover:text-red-400'}" aria-label="Save package">♥</button>
+              </div>
+            </div>
+            <h4 class="font-extrabold text-lg text-sky-950">${p.title}</h4>
+            <p class="text-xs text-gray-500 mt-0.5">${p.dest} • ${p.partner}</p>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <span class="text-xs font-bold text-amber-600">★ ${p.rating}</span>
+              <span class="text-[11px] text-gray-400">(${p.reviews} reviews)</span>
+              <span class="badge-cancel">Free Cancellation</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-sky-100 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] text-gray-400">Per person</p>
+              <p class="text-xl font-black text-sky-800">₹${p.price.toLocaleString("en-IN")}</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="openItinerary(${p.id})" class="border border-sky-300 text-sky-800 hover:bg-sky-50 text-xs font-bold px-2.5 py-2 rounded-lg">Itinerary</button>
+              <button onclick="openCheckout('Package','${p.title}','${p.force} • ${p.partner}',${p.price})" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-3 py-2 rounded-lg">Book</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderAdventures(list) {
+      const grid = document.getElementById("adventure-grid");
+      document.getElementById("adv-count").textContent = `${list.length} expedition(s)`;
+      grid.innerHTML = list.map(a => {
+        const saved = wishlist.some(w => w.id === a.id);
+        return `
+        <div class="hc-card bg-white rounded-xl shadow-sm border border-sky-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="badge-adv">${a.diff}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-gray-500">${a.duration}</span>
+                <button onclick="toggleWishlist(${a.id},'${a.title}',${a.price})" class="text-base leading-none ${saved ? 'text-red-500' : 'text-gray-300 hover:text-red-400'}" aria-label="Save adventure">♥</button>
+              </div>
+            </div>
+            <h4 class="font-extrabold text-lg text-sky-950">${a.title}</h4>
+            <p class="text-xs text-sky-700 font-semibold mt-0.5">${a.type}</p>
+            <p class="text-xs text-gray-500 mt-1">${a.dest} • ${a.force}</p>
+            <p class="text-xs font-bold text-amber-600 mt-1.5">★ ${a.rating} <span class="font-normal text-gray-400">(${a.reviews} reviews)</span></p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-sky-100 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-gray-400">Per participant</p>
+              <p class="text-xl font-black text-sky-800">₹${a.price.toLocaleString("en-IN")}</p>
+            </div>
+            <button onclick="openCheckout('Adventure','${a.title}','${a.force} • ${a.partner}',${a.price})" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg">Join &amp; Pay</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function openItinerary(id) {
+      const p = PACKAGES.find(x => x.id === id);
+      document.getElementById("itin-title").textContent = p.title;
+      document.getElementById("itin-meta").textContent = `${p.dest} • ${p.days} • ${p.force} (${p.partner}) • ★ ${p.rating}`;
+      document.getElementById("itin-body").innerHTML = p.itin.map(step => `<div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs text-sky-950">${step}</div>`).join("");
+      document.getElementById("itin-book-btn").onclick = () => { closeModal("itinerary-modal"); openCheckout("Package", p.title, `${p.force} • ${p.partner}`, p.price); };
+      const waText = encodeURIComponent(`Namaste Yatra With Heroes! I am interested in "${p.title}" (${p.days}, ₹${p.price}/person). Please share availability.`);
+      document.getElementById("itin-wa-btn").href = `https://wa.me/919999999999?text=${waText}`;
+      document.getElementById("itinerary-modal").classList.remove("hidden");
+    }
+
+    function filterPackages(e) {
+      if (e) e.preventDefault();
+      const dest = document.getElementById("search-dest").value.trim().toLowerCase();
+      const force = document.getElementById("search-force").value;
+      const maxBudget = parseInt(document.getElementById("search-budget").value, 10);
+      const sort = document.getElementById("pkg-sort").value;
+      if (dest) saveRecentSearch(dest.charAt(0).toUpperCase() + dest.slice(1));
+      let filtered = PACKAGES.filter(p =>
+        (!dest || p.dest.toLowerCase().includes(dest) || p.title.toLowerCase().includes(dest)) &&
+        (force === "ALL" || p.force === force) && p.price <= maxBudget
+      );
+      if (sort === "price-asc") filtered.sort((a,b) => a.price - b.price);
+      if (sort === "price-desc") filtered.sort((a,b) => b.price - a.price);
+      if (sort === "rating-desc") filtered.sort((a,b) => b.rating - a.rating);
+      renderPackages(filtered);
+      if (e) document.getElementById("packages").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetFilters() {
+      document.getElementById("search-dest").value = "";
+      document.getElementById("search-force").value = "ALL";
+      document.getElementById("search-budget").value = "999999";
+      document.getElementById("pkg-sort").value = "default";
+      renderPackages(PACKAGES);
+      showToast("Filters reset");
+    }
+
+    function filterAdventures(e) {
+      if (e) e.preventDefault();
+      const type = document.getElementById("adv-type").value;
+      const diff = document.getElementById("adv-diff").value;
+      const maxBudget = parseInt(document.getElementById("adv-budget").value, 10);
+      const filtered = ADVENTURES.filter(a =>
+        (type === "ALL" || a.type === type) && (diff === "ALL" || a.diff === diff) && a.price <= maxBudget
+      );
+      renderAdventures(filtered);
+      document.getElementById("adventure").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function runSmartPlanner(e) {
+      e.preventDefault();
+      const style = document.getElementById("plan-style").value;
+      const budget = parseInt(document.getElementById("plan-budget").value, 10);
+      const people = Math.max(1, parseInt(document.getElementById("plan-people").value || "1", 10));
+      const match = PACKAGES.find(p => p.style === style && p.price <= budget) || PACKAGES.find(p => p.price <= budget) || PACKAGES[0];
+      const box = document.getElementById("planner-result");
+      box.innerHTML = `
+        <div>
+          <p class="text-xs font-bold text-sky-700 uppercase">Best Match For You</p>
+          <p class="text-base font-extrabold text-sky-950">${match.title} <span class="text-xs font-semibold text-gray-500">(${match.days} • ★ ${match.rating})</span></p>
+          <p class="text-xs text-gray-600">${match.force} • Est. Total for ${people} traveler(s): <strong>₹${(match.price * people).toLocaleString("en-IN")}</strong> (before GST)</p>
+        </div>
+        <button onclick="openCheckout('Package','${match.title}','${match.force} • ${match.partner}',${match.price},${people})" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-lg text-sm">Book Suggested Trip</button>
+      `;
+      box.classList.remove("hidden");
+    }
+
+    function switchSearchTab(tab) {
+      ["pkg","adv","transit","stays"].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = (t === tab ? "tab-active" : "tab-inactive") + " px-4 sm:px-5 py-2.5 transition";
+        btn.setAttribute("aria-selected", t === tab);
+        document.getElementById(`search-form-${t}`).classList.toggle("hidden", t !== tab);
+      });
+    }
+
+    function switchTransitMode(mode) {
+      currentTransitMode = mode;
+      ["train","flight","bus"].forEach(m => {
+        document.getElementById(`t-tab-${m}`).className = m === mode
+          ? "px-3 py-1.5 rounded-md bg-sky-700 text-white"
+          : "px-3 py-1.5 rounded-md text-sky-800 hover:bg-sky-100";
+      });
+      renderTransitResults();
+    }
+
+    function setQuickRoute(from, to) {
+      document.getElementById("tr-from").value = from;
+      document.getElementById("tr-to").value = to;
+      renderTransitResults();
+    }
+
+    function searchTransit(e) {
+      if (e) e.preventDefault();
+      renderTransitResults();
+    }
+
+    function renderTransitResults() {
+      const from = document.getElementById("tr-from").value.trim() || "New Delhi";
+      const to = document.getElementById("tr-to").value.trim() || "Jammu Tawi";
+      const list = TRANSIT_SCHEDULES[currentTransitMode];
+      const box = document.getElementById("transit-results");
+      box.innerHTML = list.map(s => `
+        <div class="border border-sky-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 hover:bg-sky-50/60 transition">
+          <div>
+            <p class="font-extrabold text-sky-950 text-sm">${s.name} <span class="text-xs font-semibold text-gray-500">(${s.code})</span></p>
+            <p class="text-xs text-gray-600 mt-0.5"><strong>${s.dep}</strong> ${from} → <strong>${s.arr}</strong> ${to} • ${s.dur}</p>
+            <span class="inline-block mt-1 text-[11px] bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full font-semibold">${s.tag}</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-right">
+              <p class="text-[11px] text-gray-400">Per seat</p>
+              <p class="text-lg font-black text-sky-800">₹${s.price.toLocaleString("en-IN")}</p>
+            </div>
+            <button onclick="openCheckout('${currentTransitMode.toUpperCase()}','${s.name} (${from} → ${to})','${s.code} • ${s.dep}–${s.arr}',${s.price})" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Book &amp; Pay</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function openStayCheckout(name, meta, price) {
+      openCheckout("Homestay", name, meta, price, 1);
+    }
+
+    function openCheckout(kind, title, sub, unitPrice, defaultQty = 1) {
+      checkoutItem = { kind, title, sub, unitPrice };
+      document.getElementById("pay-title").textContent = title;
+      document.getElementById("pay-sub").textContent = `${kind} • ${sub}`;
+      document.getElementById("pay-qty").value = defaultQty;
+      updateCheckoutTotals();
+      selectPayMethod("UPI");
+      document.getElementById("payment-modal").classList.remove("hidden");
+    }
+
+    function updateCheckoutTotals() {
+      const qty = Math.max(1, parseInt(document.getElementById("pay-qty").value || "1", 10));
+      const base = checkoutItem.unitPrice * qty;
+      const platform = Math.round(base * 0.10);
+      const partner = base - platform;
+      const gst = Math.round(base * 0.05);
+      const total = base + gst;
+      document.getElementById("pay-base").textContent = `₹${base.toLocaleString("en-IN")}`;
+      document.getElementById("pay-partner").textContent = `₹${partner.toLocaleString("en-IN")}`;
+      document.getElementById("pay-platform").textContent = `₹${platform.toLocaleString("en-IN")}`;
+      document.getElementById("pay-gst").textContent = `₹${gst.toLocaleString("en-IN")}`;
+      document.getElementById("pay-total").textContent = `₹${total.toLocaleString("en-IN")}`;
+    }
+
+    function selectPayMethod(m) {
+      currentPayMethod = m;
+      ["UPI","Card","NetBanking","Escrow"].forEach(x => {
+        document.getElementById(`pm-${x}`).className = x === m
+          ? "border-2 border-sky-600 bg-sky-50 text-sky-900 rounded-lg py-2"
+          : "border border-sky-200 rounded-lg py-2";
+        document.getElementById(`pm-fields-${x}`).classList.toggle("hidden", x !== m);
+      });
+    }
+
+    function processPayment() {
+      const name = document.getElementById("pay-name").value.trim() || "Valued Traveler";
+      const qty = Math.max(1, parseInt(document.getElementById("pay-qty").value || "1", 10));
+      const base = checkoutItem.unitPrice * qty;
+      const platform = Math.round(base * 0.10);
+      const partner = base - platform;
+      const gst = Math.round(base * 0.05);
+      const total = base + gst;
+      const pnr = "YWH" + Math.floor(100000 + Math.random() * 899999);
+      const txId = "TXN" + Date.now().toString().slice(-7);
+      const record = { pnr, txId, name, kind: checkoutItem.kind, title: checkoutItem.title, qty, method: currentPayMethod, base, partner, platform, gst, total, status: "Confirmed", date: new Date().toLocaleDateString("en-IN") };
+      transactions.unshift(record);
+      localStorage.setItem("ywh_tx", JSON.stringify(transactions));
+      closeModal("payment-modal");
+      renderTransactions();
+      showTicket(record);
+      showToast(`Booking confirmed! PNR: ${pnr}`);
+    }
+
+    function showTicket(r) {
+      document.getElementById("tkt-title").textContent = r.title;
+      document.getElementById("tkt-details").innerHTML = `
+        <div><p class="text-gray-400">PNR / Booking ID</p><p class="font-black text-sky-950">${r.pnr}</p></div>
+        <div><p class="text-gray-400">Transaction ID</p><p class="font-bold">${r.txId}</p></div>
+        <div><p class="text-gray-400">Traveler Name</p><p class="font-bold">${r.name} (${r.qty} pax)</p></div>
+        <div><p class="text-gray-400">Date &amp; Method</p><p class="font-bold">${r.date} • ${r.method}</p></div>
+        <div><p class="text-gray-400">90% Partner Share</p><p class="font-bold text-emerald-700">₹${r.partner.toLocaleString("en-IN")}</p></div>
+        <div><p class="text-gray-400">10% Platform Ops</p><p class="font-bold text-amber-700">₹${r.platform.toLocaleString("en-IN")}</p></div>
+        <div class="col-span-2 bg-sky-50 border border-sky-200 rounded-lg p-3 flex justify-between items-center">
+          <span class="font-bold text-sky-900">Total Paid (incl. GST ₹${r.gst})</span>
+          <span class="text-lg font-black text-sky-950">₹${r.total.toLocaleString("en-IN")}</span>
+        </div>`;
+      document.getElementById("ticket-modal").classList.remove("hidden");
+    }
+
+    function renderTransactions() {
+      const tbody = document.getElementById("tx-table-body");
+      let sumTotal = 0, sumPartner = 0, sumPlatform = 0;
+      transactions.forEach(t => { if (t.status === "Confirmed") { sumTotal += t.total; sumPartner += t.partner; sumPlatform += t.platform; } });
+      document.getElementById("kpi-count").textContent = transactions.length;
+      document.getElementById("kpi-total").textContent = `₹${sumTotal.toLocaleString("en-IN")}`;
+      document.getElementById("kpi-partner").textContent = `₹${sumPartner.toLocaleString("en-IN")}`;
+      document.getElementById("kpi-platform").textContent = `₹${sumPlatform.toLocaleString("en-IN")}`;
+
+      if (!transactions.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-gray-500 text-xs">No bookings yet. Book a package, adventure, homestay, or Train/Flight/Bus ticket above to see it here.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = transactions.map((t, i) => `
+        <tr>
+          <td class="px-4 py-3 font-bold text-sky-900">${t.pnr}</td>
+          <td class="px-4 py-3">${t.title}<div class="text-[11px] text-gray-500">${t.kind} • ${t.qty} pax • ${t.date}</div></td>
+          <td class="px-4 py-3">${t.method}</td>
+          <td class="px-4 py-3 font-bold">₹${t.total.toLocaleString("en-IN")}</td>
+          <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${t.status==='Confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${t.status}</span></td>
+          <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+            <button onclick='showTicket(transactions[${i}])' class="text-sky-700 hover:underline font-semibold text-xs">E-Ticket</button>
+            ${t.status === 'Confirmed' ? `<button onclick="refundTx(${i})" class="text-red-600 hover:underline font-semibold text-xs">Refund</button>` : ''}
+          </td>
+        </tr>`).join("");
+    }
+
+    function refundTx(idx) {
+      transactions[idx].status = "Refunded";
+      localStorage.setItem("ywh_tx", JSON.stringify(transactions));
+      renderTransactions();
+      showToast(`Refund initiated for ${transactions[idx].pnr}`);
+    }
+
+    function clearTransactions() {
+      transactions = [];
+      localStorage.setItem("ywh_tx", "[]");
+      renderTransactions();
+      showToast("Demo booking history cleared");
+    }
+
+    function submitPartnerForm(e) {
+      e.preventDefault();
+      const msg = document.getElementById("partner-msg");
+      msg.textContent = "Application received! Our verification team will privately review your retired credentials and follow up via email.";
+      msg.classList.remove("hidden");
+      e.target.reset();
+    }
+
+    let recognition = null;
+    let isListening = false;
+
+    function detectLanguageAndTone(text) {
+      const low = text.toLowerCase();
+      let lang = document.getElementById("chat-lang").value;
+      if (lang === "auto") {
+        if (/[\u0900-\u097F]/.test(text)) lang = "hi-IN";
+        else if (/[\u0B80-\u0BFF]/.test(text)) lang = "ta-IN";
+        else if (/[\u0980-\u09FF]/.test(text)) lang = "bn-IN";
+        else if (/[\u0600-\u06FF]/.test(text)) lang = "ar-SA";
+        else if (/[\u3040-\u30FF\u4E00-\u9FFF]/.test(text)) lang = "ja-JP";
+        else if (/[àâçéèêëîïôùûüÿœ]/i.test(text) || /\b(bonjour|merci|billet|remboursement)\b/.test(low)) lang = "fr-FR";
+        else if (/[äöüß]/i.test(text) || /\b(hallo|danke|ticket|stornierung)\b/.test(low)) lang = "de-DE";
+        else if (/\b(hola|gracias|boleto|reembolso)\b/.test(low)) lang = "es-ES";
+        else lang = "en-IN";
+      }
+
+      let tone = "Warm";
+      let rate = 1.0, pitch = 1.02;
+      if (text.includes("!") || /\b(urgent|emergency|sos|help|fast|immediately|तुरंत|मदद)\b/.test(low)) {
+        tone = "Urgent & Calm"; rate = 1.08; pitch = 1.05;
+      } else if (/\b(dear|kindly|please provide|policy|compliance|respectfully)\b/.test(low)) {
+        tone = "Formal"; rate = 0.96; pitch = 0.95;
+      } else if (/\?|\b(how|what|explain|guide|kya|kaise)\b/.test(low)) {
+        tone = "Helpful"; rate = 1.0; pitch = 1.0;
+      }
+      return { lang, tone, rate, pitch };
+    }
+
+    function buildLocalizedReply(text, lang, tone) {
+      const low = text.toLowerCase();
+      const isSplit = /90|10|split|commission|escrow|हिस्सा|कमीशन/.test(low);
+      const isRefund = /refund|cancel|रद्द|वापसी|remboursement|reembolso/.test(low);
+      const isTransit = /train|flight|bus|irctc|ticket|ट्रेन|फ्लाइट|बस/.test(low);
+      const isForeign = /foreign|visa|passport|frro|international|विदेशी|वीज़ा/.test(low);
+
+      const prefix = tone === "Urgent & Calm" ? "[SOS Priority] " : tone === "Formal" ? "Respectfully, " : "";
+
+      const bank = {
+        "hi-IN": {
+          split: "90% राशि सत्यापित पूर्व सैनिक साझेदार को और 10% प्लेटफ़ॉर्म व 24/7 SOS संचालन को जाती है।",
+          refund: "पात्र बुकिंग पर 48 घंटे पहले तक नि:शुल्क रद्दीकरण उपलब्ध है; My Bookings से रिफ़ंड जांचें।",
+          transit: "ट्रेन, फ़्लाइट और बस के लिए 'Book Train, Flight & Bus Tickets' अनुभाग देखें और ई-टिकट प्रिंट करें।",
+          foreign: "विदेशी यात्रियों के लिए FRRO, परमिट और बहुभाषी सहायता हेतु Foreign Tourists Desk खोलें।",
+          def: "नमस्ते! 90/10 लेज़र, ट्रेन/फ़्लाइट/बस बुकिंग, रिफ़ंड या विदेशी यात्रा सहायता के बारे में पूछें।"
+        },
+        "fr-FR": {
+          split: "90 % vont directement au partenaire vétéran vérifié et 10 % aux opérations et au SOS 24/7.",
+          refund: "Annulation gratuite jusqu'à 48 h sur les offres éligibles ; testez le remboursement dans My Bookings.",
+          transit: "Consultez la section Train / Vol / Bus pour réserver et imprimer votre billet électronique.",
+          foreign: "Ouvrez le Foreign Tourists Desk pour l'assistance visa, permis FRRO et itinéraires.",
+          def: "Bonjour ! Posez vos questions sur le partage 90/10, les billets ou l'assistance internationale."
+        },
+        "es-ES": {
+          split: "El 90 % va al socio veterano verificado y el 10 % a operaciones y SOS 24/7.",
+          refund: "Cancelación gratuita hasta 48 h en paquetes elegibles; prueba el reembolso en My Bookings.",
+          transit: "Usa la sección de Tren, Vuelo y Bus para reservar y descargar tu boleto electrónico.",
+          foreign: "Visita Foreign Tourists Desk para gestión de visados, permisos FRRO y soporte multilingüe.",
+          def: "¡Hola! Pregunta sobre el reparto 90/10, transporte, reembolsos o turismo internacional."
+        }
+      };
+
+      const pack = bank[lang];
+      if (pack) {
+        const core = isSplit ? pack.split : isRefund ? pack.refund : isTransit ? pack.transit : isForeign ? pack.foreign : pack.def;
+        return prefix + core;
+      }
+
+      if (isForeign) return prefix + "For international visitors, open the Foreign Tourists Desk in the top bar for FRRO, permit checklists, and multi-currency plans.";
+      if (isSplit) return prefix + "90% of the base fare routes to the verified veteran partner, and 10% supports platform operations & 24/7 SOS.";
+      if (isRefund) return prefix + "Eligible bookings offer Free Cancellation upfront. Click Refund inside My Bookings to simulate an instant refund.";
+      if (isTransit) return prefix + "Scroll to Train / Flight / Bus Tickets to compare schedules, pay via UPI/Card/Escrow, and print your E-Ticket.";
+      return prefix + "I can answer FAQs in your language on 90/10 escrow, Train/Flight/Bus booking, instant refunds, and Foreign Tourist management.";
+    }
+
+    function speakReply(text, lang, rate, pitch) {
+      if (!document.getElementById("chat-voice-out").checked || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/^\[[^\]]+\]\s*/, "");
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = lang;
+      utter.rate = rate;
+      utter.pitch = pitch;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleVoiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast("Voice input not supported in this browser; please type your query."); return; }
+      const btn = document.getElementById("btn-mic");
+      if (isListening && recognition) { recognition.stop(); return; }
+      recognition = new SR();
+      const selLang = document.getElementById("chat-lang").value;
+      recognition.lang = selLang === "auto" ? "en-IN" : selLang;
+      recognition.onstart = () => { isListening = true; btn.classList.add("bg-red-100","text-red-700"); showToast("Listening..."); };
+      recognition.onresult = (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        document.getElementById("chat-input").value = transcript;
+        sendChat(new Event("submit"));
+      };
+      recognition.onend = () => { isListening = false; btn.classList.remove("bg-red-100","text-red-700"); };
+      recognition.start();
+    }
+
+    function sendChat(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      const { lang, tone, rate, pitch } = detectLanguageAndTone(text);
+      document.getElementById("chat-tone-badge").textContent = `Tone: ${tone}`;
+      const log = document.getElementById("chat-log");
+      log.innerHTML += `<div class="text-right"><span class="inline-block bg-sky-700 text-white p-2 rounded-lg">${text}</span></div>`;
+      const reply = buildLocalizedReply(text, lang, tone);
+      log.innerHTML += `<div class="bg-white p-2.5 rounded-lg border border-sky-200"><div class="text-[10px] text-sky-600 font-bold mb-0.5">${lang} • ${tone}</div>${reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+      speakReply(reply, lang, rate, pitch);
+      input.value = "";
+    }
+
+    // Init
+    document.getElementById("wishlist-count").textContent = wishlist.length;
+    renderRecentSearches();
+    renderPackages(PACKAGES);
+    renderAdventures(ADVENTURES);
+    renderTransitResults();
+    renderTransactions();
+  </script>
+
+  </div>
+
+  <div id="portal-foreign" class="hidden">
+    
+
+  <!-- Top Compliance & Embassy Bar -->
+  <div class="bg-sky-100 border-b border-sky-200 text-sky-950 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span><strong>Inbound Veteran-Led Desk:</strong> Independent commercial operator. Not affiliated with MoD, MEA, or Indian Immigration.</span>
+      <div class="flex flex-wrap items-center gap-3 font-semibold">
+        <a href="#domestic" onclick="event.preventDefault();switchPortal('domestic')" class="text-sky-800 hover:underline">← Domestic Site (Yatra With Heroes)</a>
+        <span class="text-sky-300">|</span>
+        <button onclick="openIntlSosModal()" class="text-red-700 hover:underline font-bold">24/7 Intl SOS: +91-1800-XXX-XXXX</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm border-b border-sky-100">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#intl-top" class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-sky-100 border border-sky-300 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="23" r="11" stroke="#0369a1" stroke-width="2" fill="#e0f2fe"/>
+            <ellipse cx="32" cy="23" rx="5.5" ry="11" stroke="#0284c7" stroke-width="1.4"/>
+            <line x1="21" y1="23" x2="43" y2="23" stroke="#0284c7" stroke-width="1.4"/>
+            <path d="M32 6L34.5 11H40L35.5 13.5L36.8 17.5L32 14.8L27.2 17.5L28.5 13.5L24 11H29.5L32 6Z" fill="#f59e0b"/>
+            <path d="M10 43C10 41 12 39 14.5 39H23L27 42H39C41.2 42 43 43.8 43 46C43 46.8 42.7 47.5 42.2 48.1L49.5 43.2C51.2 42 53.5 42.4 54.6 44C55.6 45.5 55.2 47.5 53.7 48.6L38.5 58.2C36.8 59.3 34.8 59.8 32.8 59.6L16 57.5C12.6 57.1 10 54.2 10 50.8V43Z" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-sky-950 leading-tight">Yatra With Heroes <span class="badge-intl ml-1">GLOBAL DESK</span></h1>
+          <p class="text-[11px] text-sky-700 font-semibold">Foreign Tourist Travel &amp; Management Index • Pride &amp; Safety</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <select id="intl-lang" onchange="applyIntlLang()" aria-label="Select interface language" class="text-xs border border-sky-300 rounded-lg px-2.5 py-1.5 bg-sky-50 font-semibold text-sky-950">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="ja">日本語</option>
+          <option value="ar">العربية</option>
+        </select>
+        <select id="intl-curr" onchange="renderIntlPackages()" aria-label="Select currency" class="text-xs border border-sky-300 rounded-lg px-2.5 py-1.5 bg-white font-bold text-sky-900">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="INR">INR (₹)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="intl-top" class="flex-1">
+    <!-- Hero -->
+    <section class="hero-intl text-white py-12 px-4">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <div class="lg:col-span-2">
+          <span class="inline-block bg-white/15 border border-sky-300/40 text-sky-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+            Dedicated Inbound Management • FRRO &amp; Permit Concierge • 90/10 Veteran Escrow
+          </span>
+          <h2 id="intl-hero-title" class="text-3xl sm:text-4xl font-extrabold leading-tight mb-3">
+            Discover India Safely With Our Nation’s Retired Heroes
+          </h2>
+          <p id="intl-hero-sub" class="text-sky-100 text-sm sm:text-base max-w-2xl">
+            End-to-end management for international visitors: airport meet-and-greet, e-Visa &amp; restricted-area permit guidance, multilingual veteran liaisons, curated heritage circuits, and 24/7 consular/SOS coordination.
+          </p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-sky-300/30 rounded-2xl p-5 text-xs space-y-2.5">
+          <p class="font-extrabold text-amber-300 text-sm">Foreign Guest Management Snapshot</p>
+          <div class="flex justify-between border-b border-white/15 pb-1.5"><span>Active Inbound Groups</span><strong>14 Circuits</strong></div>
+          <div class="flex justify-between border-b border-white/15 pb-1.5"><span>Partner Payout Share</span><strong>90% Direct</strong></div>
+          <div class="flex justify-between border-b border-white/15 pb-1.5"><span>Compliance Desk</span><strong>FRRO / ILP / PAP</strong></div>
+          <div class="flex justify-between"><span>Emergency Response</span><strong>24/7 Multilingual</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inbound Packages -->
+    <section class="max-w-7xl mx-auto px-4 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <h3 class="text-2xl font-extrabold text-sky-950">Curated Foreign Tourist Circuits</h3>
+          <p class="text-sm text-gray-600">Prices auto-convert to your selected currency; transparent 90/10 escrow ledger applies.</p>
+        </div>
+        <span class="text-xs font-semibold text-sky-800 bg-sky-100 px-3 py-1 rounded-full">Includes Airport Concierge</span>
+      </div>
+      <div id="intl-packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Inbound Management Operations Index -->
+    <section class="bg-white border-y border-sky-200 py-12 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h3 class="text-2xl font-extrabold text-sky-950 mb-1">Foreign Tourist Management &amp; Compliance Index</h3>
+        <p class="text-sm text-gray-600 mb-6">Operational checklist used by our veteran coordinators for every international arrival.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-5">
+            <span class="badge-intl">Step 01 • Pre-Arrival</span>
+            <h4 class="font-bold text-sky-950 mt-2">Visa &amp; Permit Readiness</h4>
+            <p class="text-xs text-gray-600 mt-1">Verify e-Visa validity, passport buffer, and Protected/Restricted Area Permits (PAP/RAP) for Ladakh &amp; Northeast.</p>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-5">
+            <span class="badge-intl">Step 02 • Arrival</span>
+            <h4 class="font-bold text-sky-950 mt-2">FRRO &amp; C-Form Desk</h4>
+            <p class="text-xs text-gray-600 mt-1">Automated hotel C-Form tracking, e-SIM / connectivity briefing, and verified currency/FX guidance.</p>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-5">
+            <span class="badge-intl">Step 03 • On-Ground</span>
+            <h4 class="font-bold text-sky-950 mt-2">Veteran Liaison &amp; Fleet</h4>
+            <p class="text-xs text-gray-600 mt-1">GPS-tracked vehicles, vetted English/foreign-language guides, and vetted hygiene-audited stays.</p>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-5">
+            <span class="badge-intl">Step 04 • Safety</span>
+            <h4 class="font-bold text-sky-950 mt-2">Embassy &amp; SOS Bridge</h4>
+            <p class="text-xs text-gray-600 mt-1">Direct escalation matrix linking 24/7 SOS dispatch, medical evacuation partners, and diplomatic contacts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inbound Booking & Management Queue -->
+    <section class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white border border-sky-200 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-sky-950 mb-1">Request Custom Foreign Tour &amp; Concierge</h3>
+          <p class="text-xs text-gray-600 mb-4">Submit arrival details to assign a regional veteran coordinator and FRRO/permit checklist.</p>
+          <form onsubmit="submitIntlRequest(event)" class="space-y-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input required type="text" placeholder="Guest Full Name" class="border border-sky-200 rounded-lg px-3 py-2" />
+              <input required type="text" placeholder="Nationality / Passport Country" class="border border-sky-200 rounded-lg px-3 py-2" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input required type="email" placeholder="Email Address" class="border border-sky-200 rounded-lg px-3 py-2" />
+              <input required type="date" class="border border-sky-200 rounded-lg px-3 py-2" />
+            </div>
+            <select class="w-full border border-sky-200 rounded-lg px-3 py-2 bg-white">
+              <option>Golden Triangle + Rajasthan Heritage</option>
+              <option>Himalayan Ladakh &amp; Monastery Circuit</option>
+              <option>Kerala Ayurveda, Backwaters &amp; Kochi</option>
+              <option>Custom Multi-City Inbound Itinerary</option>
+            </select>
+            <textarea rows="3" placeholder="Language preference, dietary/accessibility needs, permit requests..." class="w-full border border-sky-200 rounded-lg px-3 py-2"></textarea>
+            <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-2.5 rounded-lg">Submit Inbound Management Request</button>
+          </form>
+          <div id="intl-msg" class="hidden mt-3 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold"></div>
+        </div>
+
+        <div class="bg-white border border-sky-200 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-sky-950 mb-1">Live Guest Management Registry (Demo)</h3>
+          <p class="text-xs text-gray-600 mb-4">Track visa/permit readiness, assigned veteran liaison, and C-Form status.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-sky-50 border-b border-sky-200 text-sky-900 uppercase">
+                <tr>
+                  <th class="py-2.5 px-3">Ref</th>
+                  <th class="py-2.5 px-3">Guest / Origin</th>
+                  <th class="py-2.5 px-3">Liaison</th>
+                  <th class="py-2.5 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="intl-registry-body" class="divide-y divide-sky-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-sky-950 text-sky-100 text-xs py-7 px-4 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-4">
+      <div>
+        <p class="font-bold text-white">Yatra With Heroes — Global Inbound Desk</p>
+        <p class="text-sky-300">Independent veteran-led initiative • inbound@yatrawithheroes.example</p>
+      </div>
+      <a href="#domestic" onclick="event.preventDefault();switchPortal('domestic')" class="underline text-amber-300 font-semibold">Return to Main Domestic Portal</a>
+    </div>
+  </footer>
+
+  <!-- SOS Modal -->
+  <div id="intl-sos-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <h4 class="text-lg font-extrabold text-red-700 mb-2">24/7 International SOS Desk</h4>
+      <p class="text-sm text-gray-600 mb-3">Multilingual emergency &amp; consular bridge:</p>
+      <p class="text-xl font-black text-sky-950 mb-4">+91-1800-XXX-XXXX</p>
+      <button onclick="document.getElementById('intl-sos-modal').classList.add('hidden')" class="bg-sky-900 text-white px-5 py-2 rounded-lg text-sm font-semibold">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const INTL_PACKAGES = [
+      { id: "I1", title: "Golden Triangle & Rajasthan Royal Trail", days: "7D / 6N", usd: 1180, force: "Ex-Army Liaison", desc: "Delhi, Agra, Jaipur & Udaipur with vetted heritage stays and airport VIP meet." },
+      { id: "I2", title: "Himalayan Ladakh & Monasteries", days: "8D / 7N", usd: 1490, force: "Ex-ITBP / Ladakh Desk", desc: "Altitude acclimatization plan, PAP/RAP permit assistance, oxygen-ready SUV." },
+      { id: "I3", title: "Kerala Ayurveda, Backwaters & Kochi", days: "6D / 5N", usd: 1050, force: "Ex-Navy Coastal Desk", desc: "Fort Kochi heritage walk, houseboat charter, and certified wellness resort." }
+    ];
+
+    const RATES = { USD: { sym: "$", rate: 1 }, EUR: { sym: "€", rate: 0.92 }, GBP: { sym: "£", rate: 0.79 }, INR: { sym: "₹", rate: 84 } };
+
+    const INTL_COPY = {
+      en: { title: "Discover India Safely With Our Nation’s Retired Heroes", sub: "End-to-end management for international visitors: airport meet-and-greet, e-Visa & restricted-area permit guidance, multilingual veteran liaisons, curated heritage circuits, and 24/7 consular/SOS coordination." },
+      fr: { title: "Découvrez l’Inde en toute sécurité avec nos héros retraités", sub: "Gestion complète pour visiteurs internationaux : accueil aéroport, assistance visas/permis, coordinateurs vétérans multilingues et assistance SOS 24h/24." },
+      de: { title: "Entdecken Sie Indien sicher mit unseren Veteranen", sub: "Rundum-Management für internationale Gäste: Flughafentransfer, Visum-/Genehmigungshinweise, mehrsprachige Koordinatoren und 24/7-SOS-Hilfe." },
+      es: { title: "Descubre India con seguridad junto a nuestros héroes retirados", sub: "Gestión integral para viajeros internacionales: recepción en aeropuerto, guía de visados/permisos, enlaces multilingües y soporte SOS 24/7." },
+      ja: { title: "退役の英雄たちと、誇りと安全をもってインドを旅しよう", sub: "外国人旅行者向けの一括管理：空港出迎え、ビザ・許可証案内、多言語リエゾン、24時間SOSサポート。" },
+      ar: { title: "اكتشف الهند بأمان مع أبطالنا المتقاعدين", sub: "إدارة متكاملة للزوار الدوليين: الاستقبال في المطار، إرشادات التأشيرات والتصاريح، منسقون متعددو اللغات، ودعم طوارئ على مدار الساعة." }
+    };
+
+    const registry = [
+      { ref: "INT-402", guest: "Claire Dubois (FR)", liaison: "Col. (Retd) R. Nair", status: "FRRO Verified" },
+      { ref: "INT-409", guest: "Kenji Sato (JP)", liaison: "Cmdr. (Retd) V. Menon", status: "Permit Ready" },
+      { ref: "INT-415", guest: "Hannah Weber (DE)", liaison: "Sub. (Retd) D. Negi", status: "En Route" }
+    ];
+
+    function applyIntlLang() {
+      const l = document.getElementById("intl-lang").value;
+      const c = INTL_COPY[l] || INTL_COPY.en;
+      document.getElementById("intl-hero-title").textContent = c.title;
+      document.getElementById("intl-hero-sub").textContent = c.sub;
+      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    }
+
+    function renderIntlPackages() {
+      const cur = document.getElementById("intl-curr").value;
+      const r = RATES[cur];
+      const grid = document.getElementById("intl-packages-grid");
+      grid.innerHTML = INTL_PACKAGES.map(p => {
+        const val = Math.round(p.usd * r.rate).toLocaleString("en-US");
+        return `
+          <div class="bg-white border border-sky-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="badge-intl">${p.force}</span>
+                <span class="text-xs font-semibold text-gray-500">${p.days}</span>
+              </div>
+              <h4 class="font-extrabold text-lg text-sky-950">${p.title}</h4>
+              <p class="text-xs text-gray-600 mt-1">${p.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-gray-400">Starting from</p>
+                <p class="text-xl font-black text-sky-800">${r.sym}${val}</p>
+              </div>
+              <button onclick="prefillRequest('${p.title}')" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Request Plan</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function prefillRequest(title) {
+      const sel = document.querySelector("#portal-foreign form select");
+      for (const opt of sel.options) {
+        if (title.toLowerCase().includes(opt.text.split(" ")[0].toLowerCase())) { sel.value = opt.text; break; }
+      }
+      document.querySelector("#portal-foreign form").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderRegistry() {
+      document.getElementById("intl-registry-body").innerHTML = registry.map(r => `
+        <tr>
+          <td class="py-2.5 px-3 font-bold text-sky-900">${r.ref}</td>
+          <td class="py-2.5 px-3">${r.guest}</td>
+          <td class="py-2.5 px-3 text-gray-600">${r.liaison}</td>
+          <td class="py-2.5 px-3"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">${r.status}</span></td>
+        </tr>`).join("");
+    }
+
+    function submitIntlRequest(e) {
+      e.preventDefault();
+      const inputs = e.target.querySelectorAll("input");
+      const guest = `${inputs[0].value} (${inputs[1].value.slice(0,3).toUpperCase()})`;
+      registry.unshift({ ref: "INT-" + Math.floor(500 + Math.random()*499), guest, liaison: "Assigned Veteran Desk", status: "Under Review" });
+      renderRegistry();
+      const msg = document.getElementById("intl-msg");
+      msg.textContent = "Inbound management request logged! A multilingual veteran coordinator will respond with your permit & escrow checklist.";
+      msg.classList.remove("hidden");
+      e.target.reset();
+    }
+
+    function openIntlSosModal() { document.getElementById("sos-modal").classList.remove("hidden"); }
+
+    renderIntlPackages();
+    renderRegistry();
+  </script>
+
+  </div>
+
+  <script>
+    function switchPortal(which) {
+      const isDom = which === 'domestic';
+      document.getElementById('portal-domestic').classList.toggle('hidden', !isDom);
+      document.getElementById('portal-foreign').classList.toggle('hidden', isDom);
+      document.getElementById('btn-portal-domestic').classList.toggle('active', isDom);
+      document.getElementById('btn-portal-foreign').classList.toggle('active', !isDom);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Scoped Foreign Tourist Desk Logic
+    (function() {
+      
+
+    const intl_INTL_PACKAGES = [
+      { id: "I1", title: "Golden Triangle & Rajasthan Royal Trail", days: "7D / 6N", usd: 1180, force: "Ex-Army Liaison", desc: "Delhi, Agra, Jaipur & Udaipur with vetted heritage stays and airport VIP meet." },
+      { id: "I2", title: "Himalayan Ladakh & Monasteries", days: "8D / 7N", usd: 1490, force: "Ex-ITBP / Ladakh Desk", desc: "Altitude acclimatization plan, PAP/RAP permit assistance, oxygen-ready SUV." },
+      { id: "I3", title: "Kerala Ayurveda, Backwaters & Kochi", days: "6D / 5N", usd: 1050, force: "Ex-Navy Coastal Desk", desc: "Fort Kochi heritage walk, houseboat charter, and certified wellness resort." }
+    ];
+
+    const intl_RATES = { USD: { sym: "$", rate: 1 }, EUR: { sym: "€", rate: 0.92 }, GBP: { sym: "£", rate: 0.79 }, INR: { sym: "₹", rate: 84 } };
+
+    const intl_INTL_COPY = {
+      en: { title: "Discover India Safely With Our Nation’s Retired Heroes", sub: "End-to-end management for international visitors: airport meet-and-greet, e-Visa & restricted-area permit guidance, multilingual veteran liaisons, curated heritage circuits, and 24/7 consular/SOS coordination." },
+      fr: { title: "Découvrez l’Inde en toute sécurité avec nos héros retraités", sub: "Gestion complète pour visiteurs internationaux : accueil aéroport, assistance visas/permis, coordinateurs vétérans multilingues et assistance SOS 24h/24." },
+      de: { title: "Entdecken Sie Indien sicher mit unseren Veteranen", sub: "Rundum-Management für internationale Gäste: Flughafentransfer, Visum-/Genehmigungshinweise, mehrsprachige Koordinatoren und 24/7-SOS-Hilfe." },
+      es: { title: "Descubre India con seguridad junto a nuestros héroes retirados", sub: "Gestión integral para viajeros internacionales: recepción en aeropuerto, guía de visados/permisos, enlaces multilingües y soporte SOS 24/7." },
+      ja: { title: "退役の英雄たちと、誇りと安全をもってインドを旅しよう", sub: "外国人旅行者向けの一括管理：空港出迎え、ビザ・許可証案内、多言語リエゾン、24時間SOSサポート。" },
+      ar: { title: "اكتشف الهند بأمان مع أبطالنا المتقاعدين", sub: "إدارة متكاملة للزوار الدوليين: الاستقبال في المطار، إرشادات التأشيرات والتصاريح، منسقون متعددو اللغات، ودعم طوارئ على مدار الساعة." }
+    };
+
+    const intl_registry = [
+      { ref: "INT-402", guest: "Claire Dubois (FR)", liaison: "Col. (Retd) R. Nair", status: "FRRO Verified" },
+      { ref: "INT-409", guest: "Kenji Sato (JP)", liaison: "Cmdr. (Retd) V. Menon", status: "Permit Ready" },
+      { ref: "INT-415", guest: "Hannah Weber (DE)", liaison: "Sub. (Retd) D. Negi", status: "En Route" }
+    ];
+
+    function intl_applyIntlLang() {
+      const l = document.getElementById("intl-lang").value;
+      const c = intl_INTL_COPY[l] || intl_INTL_COPY.en;
+      document.getElementById("intl-hero-title").textContent = c.title;
+      document.getElementById("intl-hero-sub").textContent = c.sub;
+      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    }
+
+    function intl_renderIntlPackages() {
+      const cur = document.getElementById("intl-curr").value;
+      const r = intl_RATES[cur];
+      const grid = document.getElementById("intl-packages-grid");
+      grid.innerHTML = intl_INTL_PACKAGES.map(p => {
+        const val = Math.round(p.usd * r.rate).toLocaleString("en-US");
+        return `
+          <div class="bg-white border border-sky-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="badge-intl">${p.force}</span>
+                <span class="text-xs font-semibold text-gray-500">${p.days}</span>
+              </div>
+              <h4 class="font-extrabold text-lg text-sky-950">${p.title}</h4>
+              <p class="text-xs text-gray-600 mt-1">${p.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-gray-400">Starting from</p>
+                <p class="text-xl font-black text-sky-800">${r.sym}${val}</p>
+              </div>
+              <button onclick="intl_prefillRequest('${p.title}')" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Request Plan</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function intl_prefillRequest(title) {
+      const sel = document.querySelector("#portal-foreign form select");
+      for (const opt of sel.options) {
+        if (title.toLowerCase().includes(opt.text.split(" ")[0].toLowerCase())) { sel.value = opt.text; break; }
+      }
+      document.querySelector("#portal-foreign form").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function intl_renderRegistry() {
+      document.getElementById("intl-intl_registry-body").innerHTML = intl_registry.map(r => `
+        <tr>
+          <td class="py-2.5 px-3 font-bold text-sky-900">${r.ref}</td>
+          <td class="py-2.5 px-3">${r.guest}</td>
+          <td class="py-2.5 px-3 text-gray-600">${r.liaison}</td>
+          <td class="py-2.5 px-3"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">${r.status}</span></td>
+        </tr>`).join("");
+    }
+
+    function intl_submitIntlRequest(e) {
+      e.preventDefault();
+      const inputs = e.target.querySelectorAll("input");
+      const guest = `${inputs[0].value} (${inputs[1].value.slice(0,3).toUpperCase()})`;
+      intl_registry.unshift({ ref: "INT-" + Math.floor(500 + Math.random()*499), guest, liaison: "Assigned Veteran Desk", status: "Under Review" });
+      intl_renderRegistry();
+      const msg = document.getElementById("intl-msg");
+      msg.textContent = "Inbound management request logged! A multilingual veteran coordinator will respond with your permit & escrow checklist.";
+      msg.classList.remove("hidden");
+      e.target.reset();
+    }
+
+    function openIntlSosModal() { document.getElementById("sos-modal").classList.remove("hidden"); }
+
+    intl_renderIntlPackages();
+    intl_renderRegistry();
+  
+    })();
+  </script>
+</body>
+</html>
